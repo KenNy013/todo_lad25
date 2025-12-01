@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список задач | Lad 25</title>
+  <link rel="stylesheet" href="./styles/index.css">
+</head>
+
+<body>
+  <main>
+    <section class="apps">
+      <div class="apps__container container">
+        <div class="apps__wrapper">
+          <h1 class="apps__title">Лист задач Lad25</h1>
+
+          <div class="apps__content">
+            <!-- Левая колонка - категории -->
+            <div class="apps__categories">
+              <button class="apps__add-btn btn btn--primary"
+                      data-action="open-modal" data-src="addTaskModal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+                Новая задача
+              </button>
+
+              <div class="categories-list" id="categoriesList">
+                <div class="category-item active" data-category="all" data-type="filter">
+                  <div class="category-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                    </svg>
+                    <span class="category-name">Все задачи</span>
+                  </div>
+                  <span class="category-count" id="count-all">0</span>
+                </div>
+
+                <div class="category-item" data-category="today" data-type="filter">
+                  <div class="category-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                            d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
+                    </svg>
+                    <span class="category-name">Сегодня</span>
+                  </div>
+                  <span class="category-count" id="count-today">0</span>
+                </div>
+
+                <div class="category-item" data-category="work" data-type="filter">
+                  <div class="category-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                            d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+                    </svg>
+                    <span class="category-name">Работа</span>
+                  </div>
+                  <span class="category-count" id="count-work">0</span>
+                </div>
+
+                <div class="category-item" data-category="personal" data-type="filter">
+                  <div class="category-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                            d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                    <span class="category-name">Личные</span>
+                  </div>
+                  <span class="category-count" id="count-personal">0</span>
+                </div>
+
+                <!-- Разделитель -->
+                <div class="categories-divider"></div>
+
+                <!-- Статусы задач -->
+                <div class="category-item" data-category="active" data-type="status">
+                  <div class="category-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                    <span class="category-name">Активные</span>
+                  </div>
+                  <span class="category-count" id="count-active">0</span>
+                </div>
+
+                <div class="category-item" data-category="completed" data-type="status">
+                  <div class="category-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" />
+                    </svg>
+                    <span class="category-name">Выполненные</span>
+                  </div>
+                  <span class="category-count" id="count-completed">0</span>
+                </div>
+
+                <div class="category-item" data-category="failed" data-type="status">
+                  <div class="category-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                    <span class="category-name">Проваленные</span>
+                  </div>
+                  <span class="category-count" id="count-failed">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Правая колонка - задачи -->
+            <div class="apps__results">
+              <div class="apps__filters">
+                <div class="input-wrapper-search">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                          d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                  </svg>
+                  <input type="text" placeholder="Поиск задач..." class="input input--primary"
+                         id="searchInput" data-action="search">
+                </div>
+
+                <div class="filter-actions">
+                  <button class="btn-icon btn-icon--primary" data-action="sort"
+                          data-sort-type="priority" id="filterSort">
+                    <svg width=" 16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tasks-list" id="tasksList" data-empty-message="Задачи не найдены">
+                <!-- Задачи будут добавляться через JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальное окно добавления задачи -->
+  <div class="modal" id="addTaskModal">
+    <div class="modal__content">
+      <div class="modal__header">
+        <h3>Добавить новую задачу</h3>
+        <button class="modal__close" data-action="close-modal">&times;</button>
+      </div>
+      <div class="modal__body">
+        <form class="form" id="taskForm" data-action="add-task">
+          <div class="input-wrapper-1">
+            <label>Название задачи:</label>
+            <input type="text" class="input input--primary" id="taskTitle" required
+                   data-field="title">
+          </div>
+
+          <div class="input-wrapper-1">
+            <label>Описание задачи:</label>
+            <textarea class="input input--primary" rows="3" required id="taskDescription"
+                      data-field="description"></textarea>
+          </div>
+
+          <div class="input-wrapper-1">
+            <label>Срок выполнения</label>
+            <input type="datetime-local" class="input input--primary" id="taskDeadline"
+                   data-field="deadline">
+          </div>
+
+          <div class="input-wrapper-1">
+            <label>Приоритет</label>
+            <select class="input input--primary" id="taskPriority" required data-field="priority">
+              <option value="">Выберите приоритет</option>
+              <option value="low">Низкий</option>
+              <option value="medium">Средний</option>
+              <option value="high">Высокий</option>
+            </select>
+          </div>
+
+          <div class="input-wrapper-1">
+            <label>Категория</label>
+            <select class="input input--primary" id="taskCategory" required data-field="category">
+              <option value="">Выберите категорию</option>
+              <option value="work">Работа</option>
+              <option value="personal">Личные</option>
+              <option value="study">Учёба</option>
+              <option value="health">Здоровье</option>
+              <option value="shopping">Покупки</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+
+          <div class="modal__actions">
+            <button type="button" class="btn btn--secondary" id="cancelBtn"
+                    data-action="close-modal">
+              Отмена
+            </button>
+            <button type="submit" class="btn btn--primary">
+              Добавить задачу
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Шаблон задачи -->
+  <template id="taskTemplate">
+    <div class="task-card" data-task-id="" data-status="active" data-category="" data-priority=""
+         data-deadline="">
+      <div class="task-checkbox">
+        <input type="checkbox" id="task-" data-action="toggle-status">
+        <label for="task-"></label>
+      </div>
+      <div class="task-content">
+        <div class="task-header">
+          <h4 class="task-title" data-field="title"></h4>
+          <div class="task-meta">
+            <span class="task-priority" data-field="priority"></span>
+            <span class="task-date" data-field="deadline"></span>
+            <div class="task-action">
+              <button class="btn-icon btn-icon--primary" data-action-task="edit-task"
+                      data-action="open-modal"
+                      data-src="addTaskModal"
+                      title="Редактировать">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                </svg>
+              </button>
+              <button class="btn-icon btn-icon--primary" data-action-task="delete-task"
+                      title="Удалить">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                        d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="task-description" data-field="description"></p>
+        <div class="task-tags">
+          <span class="task-tag" data-field="category"></span>
+          <span class="task-status" data-field="status"></span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <footer class="footer">
+    <div class="footer__container container">
+      <div class="footer__wrapper">
+        <div class="footer__info">
+          <p class="footer__text">Ученический проект LAD-25</p>
+          <p class="footer__author">Автор: Мухреев Даниил</p>
+        </div>
+        <ul class="footer__links">
+          <li>
+            <a href="">
+              <img src="./assets/imgs/telegram-logo.svg" alt="telegram">
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <img src="./assets/imgs/vk-logo.svg" alt="vk">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+
+</html>

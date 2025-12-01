@@ -1,0 +1,42 @@
+:root {
+  --padding-mobile: 16px;
+  --padding-tablet: 12px;
+  --padding-desktop: 8px;
+}
+
+body {
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+main {
+  padding: clamp(10px, 0.29px + 2.59vw, 50px) 0px;
+  flex: 1 1 auto;
+}
+
+footer {
+  flex: 0 0 auto;
+}
+
+.container {
+  max-width: 1196px;
+  margin: auto;
+  overflow: hidden;
+  padding: 0px var(--padding-mobile);
+}
+
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0px var(--padding-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0px var(--padding-desktop);
+  }
+}

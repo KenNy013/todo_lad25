@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: Nunito Sans;
+}
+
+p {
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 150%;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 150%;
+}
+
+h3 {
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 150%;
+}
+
+h5 {
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 150%;
+}
+
+
+label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 18px;
+  }
+}

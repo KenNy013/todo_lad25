@@ -1,0 +1,27 @@
+.footer {
+  background-color: var(--primary);
+  color: var(--text-white);
+
+  padding-top: clamp(20px, 15.15px + 1.29vw, 40px);
+  padding-bottom: clamp(30px, 22.72px + 1.94vw, 60px);
+}
+
+.footer__wrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer__links li a {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+}
+
+.footer__links li img {
+  width: 100%;
+}
