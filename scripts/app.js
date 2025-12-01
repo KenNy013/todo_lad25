@@ -173,11 +173,5 @@ class TaskAPI {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const modals = new Modal(
-    document.querySelectorAll('[data-action="open-modal"]')
-  );
-
-  new TaskManager(TaskAPI, {
-    closeModals: modals.closeAllModals.bind(modals),
-  });
+  const taskManager = new TaskManager(TaskAPI, Modal);
 });

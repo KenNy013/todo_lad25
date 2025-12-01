@@ -90,4 +90,19 @@ export default class Modal {
       ? modalData.element.classList.contains("is-active")
       : false;
   }
+
+  refresh(openButtons) {
+    // Удаляем обработчики у старых кнопок
+    const oldButtons = document.querySelectorAll('[data-action="open-modal"]');
+    oldButtons.forEach((button) => {
+      // Удаляем обработчик
+      const oldHandler = button.onclick;
+      if (oldHandler) {
+        button.removeEventListener("click", oldHandler);
+      }
+    });
+
+    // Добавляем новые обработчики
+    this.#init(Array.from(openButtons));
+  }
 }
