@@ -173,5 +173,38 @@ class TaskAPI {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const taskManager = new TaskManager(TaskAPI, Modal);
+  const waitForFonts = () => {
+    if (document.fonts && document.fonts.ready) {
+      return document.fonts.ready;
+    }
+    return Promise.resolve();
+  };
+
+  Promise.all([
+    waitForFonts(),
+    new Promise((resolve) => setTimeout(resolve, 3000)),
+  ]).then(() => {
+    removeSkeleton();
+    initTaskManager();
+  });
+
+  function removeSkeleton() {
+    const skeletonElement = document.querySelectorAll(
+      '[data-effect="skeleton"]'
+    );
+
+    skeletonElement.forEach((element) => {
+      if (element.classList.contains("skeleton")) {
+        element.classList.remove("skeleton");
+      }
+
+      if (element.classList.contains("skeleton-body")) {
+        element.classList.remove("skeleton-body");
+      }
+    });
+  }
+
+  function initTaskManager() {
+    const taskManager = new TaskManager(TaskAPI, Modal);
+  }
 });

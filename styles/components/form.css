@@ -52,6 +52,7 @@
   border-radius: 10px;
   font-size: 0.8rem;
   transition: all 0.2s ease;
+  border: 1px solid #e3e3e3;
 }
 
 .input--primary {
@@ -79,6 +80,20 @@
   align-items: center;
 }
 
+/* Скелетон */
+
+/* Для импутов */
+.skeleton.skeleton-input {
+  border-radius: 10px;
+}
+
+.skeleton.skeleton-input svg {
+  opacity: 0;
+}
+
+.skeleton.skeleton-input input {
+  opacity: 0;
+}
 
 .input-wrapper-search svg {
   position: absolute;
@@ -88,4 +103,13 @@
 
 .input-wrapper-search input {
   padding-left: 40px;
+}
+
+/* Для кнопок */
+.skeleton.skeleton-btn-icon svg {
+  opacity: 0;
+}
+
+.skeleton.skeleton-btn {
+  color: transparent;
 }

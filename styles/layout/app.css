@@ -2,26 +2,18 @@
   min-height: 100vh;
 }
 
+
+
 .apps__title {
   margin-bottom: 32px;
   font-weight: 600;
-
   display: inline-block;
   white-space: nowrap;
   overflow: hidden;
-  border-right: 3px solid #202120;
-
-  animation: typing 3s steps(20, end), ease 0.75s step-end infinite;
 }
 
-
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 41%;
-  }
+.apps__title.skeleton {
+  color: transparent;
 }
 
 .apps__content {
@@ -61,6 +53,10 @@
   border: 1px solid transparent;
 }
 
+.category-item.skeleton-body .category-info svg {
+  color: transparent
+}
+
 .category-item:hover {
   background: #f8fafc;
 }
@@ -76,7 +72,15 @@
   gap: 12px;
 }
 
-.category-info svg {
+.category-info .category-info-svg {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+.category-info .category-info-svg svg {
+  width: 18px;
+  height: 18px;
   color: var(--primary);
 }
 
@@ -92,6 +96,11 @@
   font-weight: 500;
   color: var(--text-black);
   font-size: 14px;
+  display: inline-block;
+}
+
+.category-item.skeleton-body .category-name {
+  color: transparent;
 }
 
 .category-count {
@@ -103,6 +112,10 @@
   font-weight: 600;
   min-width: 24px;
   text-align: center;
+}
+
+.category-item.skeleton-body .category-count {
+  color: transparent;
 }
 
 .category-item.active .category-count {
@@ -138,8 +151,6 @@
   gap: 8px;
 }
 
-
-
 .filter-btn:hover,
 .filter-btn.active {
   background: #3b82f6;
@@ -149,6 +160,9 @@
 
 /* Список задач */
 .tasks-list {
+  min-height: 600px;
+
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -311,8 +325,6 @@
   gap: 10px;
   justify-content: flex-end;
 }
-
-
 
 .modal {
   display: block;
